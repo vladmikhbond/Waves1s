@@ -8,14 +8,15 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="container">
-        <h1>
-            Vawes 1d 
+    <main class="container">
+        <h1>Vawes 1d</h1>
+        <section class="flex-section">
             <span id="time"> </span>
-            <span id="info"> </span> 
-        </h1>
-        <!------------------ top panel ---------------->
-        <section>
+            <span id="info"> </span>    
+        </section>
+        
+        <!------------------ top panel 1 ---------------->
+        <section class="flex-section">
             <select id="mode" aria-label="Select" required>
                 <option value="Inf" >Inf</option>
                 <option value="Sto">Sto</option>
@@ -29,17 +30,18 @@
             <input id="oscilParams" type="text" value="amp: 1, la: 100, vx: 0" style="display: inline;">
             <input id="recieverParams" type="text" value="loss: 0.5" style="display: none;">
 
-            <button id="runButton">Run</button>
-            <button id="helpButton" title="Help" class="outline">Help</button>     
+            <button id="runButton" class="command emoji-font" title="Play-Pause">🕓</button>
+                 
         </section>
-
-        <section>
+        <!------------------ top panel 2 ---------------->
+        <section class="flex-section">
             <label> Amp 
                 <input id="s_range" type="range"  min="0", max="1000" value="100"/>
             </label>
             <label> Velo 
                 <input id="v_range" type="range"  min="0", max="10000" value="0"/>
             </label>
+            <button id="helpButton" title="Help" class="command emoji-font">❓</button> 
         </section>
  
         <!-- ------------------canvases------------------  -->
@@ -56,9 +58,11 @@
             <button id="removeSceneButton" class="scene-btn" title="Delete script">❌</button>
         </div>
         
+         <!-- ------------------ textarea ------------------  -->
         <textarea id="savedSceneText" rows="1" class="scene-textarea"> </textarea>
  
     </main>
+
     <script type="module" src="main.js"></script>
 </body>
 </html>
