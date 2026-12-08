@@ -17,7 +17,7 @@ export default class View {
         this.canvas = (document.getElementById("canvas") as HTMLCanvasElement)!;
         this.ctx = this.canvas.getContext("2d")!;
         this.backgroundPrepare();
-        this.show();
+        this.draw();
     }
 
     get is_velo_visible(): boolean
@@ -56,7 +56,7 @@ export default class View {
         ctx.strokeRect(0, 0, this.canvas.width, this.canvas.height);
     }
 
-    show() 
+    draw() 
     {
         const end = 2 * this.space.margin + this.space.size;
         const b = this.canvas.height / 2;

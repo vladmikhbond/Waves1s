@@ -83,7 +83,7 @@ export default class Controller {
                     // just calm
                     this.space.calm();
                 } 
-                this.view.show();                                                     
+                this.view.draw();                                                     
             }
         });    
         
@@ -107,7 +107,7 @@ export default class Controller {
             const x = e.offsetX;
             if (e.button == 2) {
                 this.space.deleteAt(x);
-                this.view.show();
+                this.view.draw();
                 return;
             }
             const ps = getParams("oscilParams");  // "amp: 1, la: 100, vx: 0"
@@ -133,18 +133,18 @@ export default class Controller {
                     this.space.deleteAt(x);
                     break;
             }
-            this.view.show();
+            this.view.draw();
         });
 
         document.getElementById("s_range")!.addEventListener("change", (e) => {
 
             scale.shift = +(e.target as HTMLInputElement).value;
-            this.view.show();
+            this.view.draw();
         });
 
         document.getElementById("v_range")!.addEventListener("change", (e) => {
             scale.velo = +(e.target as HTMLInputElement).value;
-            this.view.show();
+            this.view.draw();
         });
 
         document.getElementById("mode")!.addEventListener("change", (e) => {
@@ -187,9 +187,8 @@ export default class Controller {
         restoreSceneFromJson(jsonStr, this.space);
         this.stop();
         this.space.time = 0;
-        this.view.show();
+        this.view.draw();
     }
-
 
     addDataHandlers() 
     {
@@ -198,37 +197,62 @@ export default class Controller {
         const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
         const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
 
-        const areaEl = <HTMLTextAreaElement>document.getElementById("savedSceneText"); 
+        function fillSavedSelect() {
+            const keys = Object.keys(localStorage);
+            keys.sort();
+            sceneSelect.innerHTML = "";
+            // Add options to savedSelect element. One option for every key.
+            keys.forEach((key) => {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = key;
+                sceneSelect.appendChild(option);
+            });
+        }
 
+        // Зберегти сцену в базі даних
+        //
         saveSceneButton.addEventListener("click", () => {
-            areaEl.value = sceneToJson(this.space);
+            if (!sceneName.value) 
+                return;
+            const script = this.getCurrentModelAsJson();          
+            localStorage.setItem(sceneName.value, script);
+            fillSavedSelect();
         });
-
+        
+        // Завантажити сцену з бази даних
+        // 
+        sceneSelect.addEventListener("click",   () => {
+            let key = sceneSelect.selectedOptions[0].value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                this.setCurrentModelWithJson(val);
+            } else {
+                alert("No script");
+            }
+        });     
+ 
+        // Видалити сцену з бази даних
+        //
         removeSceneButton.addEventListener("click", () => {
-            areaEl.value = "";
+            let key = sceneName.value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                localStorage.removeItem(key);
+                fillSavedSelect();
+                // Show the first scene
+                if (sceneSelect.options.length > 0) {
+                    sceneSelect.dispatchEvent(new Event("change"));
+                }
+            }
+
         });
 
-        sceneSelect.addEventListener("click", () => {
-            this.setCurrentModelWithJson(areaEl.value);
+        fillSavedSelect();
+        this.view.draw();
 
-        });
     }
-
-    // addDataHandlers() 
-    // {
-    //     const areaEl = <HTMLTextAreaElement>document.getElementById("savedSceneText"); 
-
-    //     document.getElementById("saveSceneButton")!.addEventListener("click", () => {
-    //         areaEl.value = sceneToJson(this.space);
-    //     });
-
-    //     document.getElementById("loadSceneButton")!.addEventListener("click", () => {
-    //         restoreSceneFromJson(areaEl.value, this.space);
-    //         this.stop();
-    //         this.space.time = 0;
-    //         this.view.show();
-    //     });
-    // }
+ 
 
 
     // ---------------- Props -------------------
@@ -249,7 +273,7 @@ export default class Controller {
 
     step() {
         this.space.step();  
-        this.view.show();
+        this.view.draw();
         if (this.space.time % 10 === 0) {
             this.view.showTimeAndEnergy();
         }
