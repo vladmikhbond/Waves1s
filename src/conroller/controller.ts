@@ -52,6 +52,14 @@ export default class Controller {
                 this.run();
         });
 
+        // Clear Space
+        document.getElementById("clearButton")!.addEventListener("click", () => 
+        {
+            this.space.clear();
+            this.view.draw();
+        });
+
+
         // Key 'S' to do only one step
         document.addEventListener("keydown", (e: KeyboardEvent) => {
             if (e.key == "s" || e.key == "і" ) {

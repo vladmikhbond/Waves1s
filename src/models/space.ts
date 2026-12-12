@@ -49,6 +49,11 @@ export default class Space {
         return this.nodes[i].loss;
     }
 
+    clear() {
+        this.oscillators = []
+        this.receivers = []
+    }
+
     getOscillatorAt(n: number): Oscillator | null
     {
         for (const osc of this.oscillators) {
