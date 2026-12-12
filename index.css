@@ -46,7 +46,7 @@ input[type="text"] {
 }
 
 input[type="range"] {
-    width: calc((var(--canvas-width) - 240px) / 2);
+    width: calc((var(--canvas-width) - 300px) / 2);
 }
 
 
