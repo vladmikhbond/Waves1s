@@ -26,6 +26,12 @@ export default class Controller {
         this.addHandlers();
         this.addDataHandlers();
         this.initCanvases(space.n, height);
+        // події для отримання первісних значень з елементів UI
+        (document.getElementById("infoParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("oscilParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("receiverParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("mode") as HTMLInputElement).dispatchEvent(new Event('change'));
+
 
     }
 
@@ -55,8 +61,10 @@ export default class Controller {
         // Clear Space
         document.getElementById("clearButton")!.addEventListener("click", () => 
         {
+            this.stop();
             this.space.clear();
             this.view.draw();
+            this.view.showTimeAndEnergy();
         });
 
 

@@ -50,8 +50,14 @@ export default class Space {
     }
 
     clear() {
-        this.oscillators = []
-        this.receivers = []
+        this.oscillators = [];
+        this.receivers = [];
+        this.time = 0;
+        for (let i = 0; i < this.n; i++) {
+            this.nodes[i].is_stone = false;
+            this.nodes[i].v = 0;
+            this.nodes[i].u = 0;
+        }        
     }
 
     getOscillatorAt(n: number): Oscillator | null
